@@ -16,6 +16,8 @@
     <string name="teza_naslov">Teža (aluminij)</string>
     <string name="teza_kg">%1$s kg</string>
     <string name="teza_kg_mm">%1$s kg/mm</string>
+    <string name="premer_naslov">Navitje skupaj</string>
+    <string name="premer_mm">%1$s mm</string>
     <string name="mm">mm</string>
     <string name="napaka_stevilo">Vnesi število, večje od 0</string>
     <string name="opozorilo_vhod">Velikost navitja je izven tabele (80–710 mm). Uporabljena je skrajna vrstica.</string>
