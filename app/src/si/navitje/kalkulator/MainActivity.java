@@ -16,7 +16,7 @@ import java.util.Locale;
 
 public class MainActivity extends Activity {
     private EditText debelina, velikost, stevilo, sirina;
-    private TextView rezultat, enota, vrednost, premer, nad, pod, opozorilo, dolzina, teza;
+    private TextView rezultat, enota, vrednost, premer, premerEnota, premerNad, premerPod, nad, pod, opozorilo, dolzina, teza;
 
     private static final int MENI_PONASTAVI = 1, MENI_TEMA = 2;
     private boolean temno;
@@ -78,6 +78,9 @@ public class MainActivity extends Activity {
         enota = (TextView) findViewById(R.id.enota);
         vrednost = (TextView) findViewById(R.id.vrednost);
         premer = (TextView) findViewById(R.id.premer);
+        premerEnota = (TextView) findViewById(R.id.premer_enota);
+        premerNad = (TextView) findViewById(R.id.premer_nad);
+        premerPod = (TextView) findViewById(R.id.premer_pod);
         nad = (TextView) findViewById(R.id.vrstica_nad);
         pod = (TextView) findViewById(R.id.vrstica_pod);
         opozorilo = (TextView) findViewById(R.id.opozorilo);
@@ -128,6 +131,16 @@ public class MainActivity extends Activity {
         return getString(R.string.vrstica_dolzina, nav, fi, String.valueOf(Izracun.dolzinaTrakuCeliM(Tabela.NAVITJE[i], t)));
     }
 
+    /** Premer navitja v vrstici: navitje x 2 + 160 mm. */
+    private static String premerNiz(int i) {
+        return String.valueOf(Math.round(Izracun.zunanjiPremer(Tabela.NAVITJE[i])));
+    }
+
+    private String premerVrstice(int i) {
+        if (i < 0 || i >= Tabela.NAVITJE.length) return "";
+        return getString(R.string.premer_mm, premerNiz(i));
+    }
+
     private void brezDolzine() {
         dolzina.setText("\u2013");
         teza.setText("\u2013");
@@ -150,6 +163,9 @@ public class MainActivity extends Activity {
         enota.setVisibility(View.INVISIBLE);
         vrednost.setText("");
         premer.setText("");
+        premerEnota.setVisibility(View.INVISIBLE);
+        premerNad.setText("");
+        premerPod.setText("");
         nad.setText("");
         pod.setText("");
         opozorilo.setText(sporocilo);
@@ -182,8 +198,10 @@ public class MainActivity extends Activity {
         enota.setVisibility(View.VISIBLE);
         int i = r.indeksRezultat;
         vrednost.setText(f3(r.fi150Najblizje));
-        premer.setText(getString(R.string.premer,
-                String.valueOf(Math.round(Izracun.zunanjiPremer(r.navitjeRezultat)))));
+        premer.setText(premerNiz(r.indeksRezultat));
+        premerEnota.setVisibility(View.VISIBLE);
+        premerNad.setText(premerVrstice(r.indeksRezultat - 1));
+        premerPod.setText(premerVrstice(r.indeksRezultat + 1));
         nad.setText(vrstica(i - 1, t));
         pod.setText(vrstica(i + 1, t));
         StringBuilder o = new StringBuilder();
