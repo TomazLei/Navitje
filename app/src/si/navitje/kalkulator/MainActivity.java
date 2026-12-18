@@ -16,7 +16,7 @@ import java.util.Locale;
 
 public class MainActivity extends Activity {
     private EditText debelina, velikost, stevilo, sirina;
-    private TextView rezultat, enota, vrednost, nad, pod, opozorilo, dolzina, teza;
+    private TextView rezultat, enota, vrednost, premer, nad, pod, opozorilo, dolzina, teza;
 
     private static final int MENI_PONASTAVI = 1, MENI_TEMA = 2;
     private boolean temno;
@@ -77,6 +77,7 @@ public class MainActivity extends Activity {
         rezultat = (TextView) findViewById(R.id.rezultat);
         enota = (TextView) findViewById(R.id.enota);
         vrednost = (TextView) findViewById(R.id.vrednost);
+        premer = (TextView) findViewById(R.id.premer);
         nad = (TextView) findViewById(R.id.vrstica_nad);
         pod = (TextView) findViewById(R.id.vrstica_pod);
         opozorilo = (TextView) findViewById(R.id.opozorilo);
@@ -148,6 +149,7 @@ public class MainActivity extends Activity {
         rezultat.setText("–");
         enota.setVisibility(View.INVISIBLE);
         vrednost.setText("");
+        premer.setText("");
         nad.setText("");
         pod.setText("");
         opozorilo.setText(sporocilo);
@@ -180,6 +182,8 @@ public class MainActivity extends Activity {
         enota.setVisibility(View.VISIBLE);
         int i = r.indeksRezultat;
         vrednost.setText(f3(r.fi150Najblizje));
+        premer.setText(getString(R.string.premer,
+                String.valueOf(Math.round(Izracun.zunanjiPremer(r.navitjeRezultat)))));
         nad.setText(vrstica(i - 1, t));
         pod.setText(vrstica(i + 1, t));
         StringBuilder o = new StringBuilder();
